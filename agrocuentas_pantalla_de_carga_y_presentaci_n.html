@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agrocuentas — Pantalla de Carga y Presentación</title>
+  <style>
+    :root {
+      --bg-deep: #071610;
+      --bg-forest: #0F291E;
+      --bg-card: rgba(18, 46, 34, 0.72);
+      --border: rgba(163, 230, 53, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --lime: #A3E635;
+      --lime-glow: rgba(163, 230, 53, 0.35);
+      --emerald: #34D399;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --burgundy: #7A2329;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #153A2B 0%, var(--bg-forest) 45%, var(--bg-deep) 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Ambient animated grid & glow */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(163, 230, 53, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(163, 230, 53, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-orb {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(163, 230, 53, 0.14) 0%, transparent 70%);
+      top: -140px;
+      right: -120px;
+      filter: blur(20px);
+      animation: floatOrb 9s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-orb.two {
+      width: 440px;
+      height: 440px;
+      top: auto;
+      right: auto;
+      bottom: -140px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.12) 0%, transparent 70%);
+      animation-delay: -4s;
+    }
+
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-24px, 20px) scale(1.08); }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .uni-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(122, 35, 41, 0.35);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #FECACA;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .uni-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px var(--lime);
+      animation: pulseDot 1.6s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      background: rgba(163, 230, 53, 0.14);
+      border-color: var(--lime);
+      color: #FFFFFF;
+    }
+    .btn.active {
+      background: var(--lime);
+      color: var(--bg-deep);
+      border-color: var(--lime);
+    }
+
+    /* MAIN HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: center;
+      margin: auto 0;
+    }
+
+    .brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .emblem-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .emblem-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .emblem-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      border: 2px solid var(--lime);
+      opacity: 0.45;
+      animation: pulseRing 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+    .emblem-core {
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #22C55E 0%, #15803D 100%);
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(163, 230, 53, 0.7);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 4px;
+    }
+    .brand-title {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      margin: 0;
+      max-width: 560px;
+    }
+    .subtitle strong { color: #FFFFFF; }
+
+    /* PROGRESS ENGINE */
+    .loader-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .loader-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .status-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(163, 230, 53, 0.25);
+      border-top-color: var(--lime);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      flex-shrink: 0;
+    }
+    .spinner.done {
+      animation: none;
+      border-color: var(--lime);
+      background: var(--lime);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .pct-readout {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--lime);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22C55E 0%, var(--lime) 100%);
+      box-shadow: 0 0 18px var(--lime-glow);
+      transition: width 0.25s ease-out;
+    }
+
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .stage-pill {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .stage-pill:hover {
+      border-color: rgba(163, 230, 53, 0.5);
+      color: #FFFFFF;
+    }
+    .stage-pill.active {
+      background: rgba(163, 230, 53, 0.16);
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+    .stage-pill.completed {
+      color: #D1FAE5;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    /* RIGHT SHOWCASE CARD */
+    .showcase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .showcase-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(163, 230, 53, 0.15);
+      color: var(--lime);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .showcase-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .showcase-desc {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      margin: 0;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .metric-tile {
+      background: rgba(7, 22, 16, 0.65);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .metric-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--lime);
+      line-height: 1.15;
+    }
+    .metric-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .tech-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-soft);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+
+    /* FOOTER */
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer strong { color: #E2E8F0; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1E293B;
+      color: #F8FAFC;
+      border: 1px solid var(--lime);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .shell { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb" aria-hidden="true"></div>
+  <div class="bg-orb two" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="uni-pill">
+        <span class="uni-dot"></span>
+        <span>Univalle · Ingeniería de Sistemas · Feria 2026</span>
+      </div>
+      <div class="controls">
+        <button id="btnPause" class="btn" type="button">Pausar</button>
+        <button id="btnRestart" class="btn" type="button">Reiniciar carga</button>
+        <button id="btnLoop" class="btn active" type="button">Modo kiosco: ON</button>
+        <button id="btnFullscreen" class="btn" type="button">Pantalla completa</button>
+      </div>
+    </header>
+
+    <!-- HERO PRESENTATION + LOADING ENGINE -->
+    <main class="hero">
+      <section class="brand-col">
+        <div class="emblem-row">
+          <div class="emblem-wrap" aria-hidden="true">
+            <div class="emblem-ring"></div>
+            <div class="emblem-core">
+              <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="26" stroke="#ECFDF5" stroke-width="2.5" stroke-opacity="0.85"/>
+                <path d="M32 50V18" stroke="#ECFDF5" stroke-width="3" stroke-linecap="round"/>
+                <path d="M32 42C22 40 16 32 16 20C26 20 32 27 32 36" fill="#A3E635" fill-opacity="0.35" stroke="#ECFDF5" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M32 38C42 36 48 28 48 16C38 16 32 23 32 32" fill="#A3E635" fill-opacity="0.35" stroke="#ECFDF5" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M32 24C27 18 27 12 32 8C37 12 37 18 32 24Z" fill="#A3E635" stroke="#ECFDF5" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="kicker">Proyecto de Grado · Santa Cruz, Bolivia</div>
+            <h1 class="brand-title">AGROCUENTAS</h1>
+          </div>
+        </div>
+
+        <p class="subtitle">
+          Sistema de gestión integral automatizada de agroquímicos con <strong>operación offline-first</strong>, <strong>ingreso local por voz</strong> y <strong>predicción de demanda basada en IA</strong> para la Asociación de Agricultores de Limoncito (Sindicato Limoncitos, San Julián).
+        </p>
+
+        <div class="loader-box">
+          <div class="loader-top">
+            <div class="status-text">
+              <span id="statusSpinner" class="spinner"></span>
+              <span id="statusLabel">Inicializando núcleo offline-first…</span>
+            </div>
+            <div id="pctReadout" class="pct-readout">0%</div>
+          </div>
+          <div class="bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="barFill" class="bar-fill"></div>
+          </div>
+          <div id="stagePills" class="stage-pills" aria-label="Etapas del sistema"></div>
+        </div>
+      </section>
+
+      <!-- DYNAMIC STAGE SHOWCASE CARD -->
+      <aside class="showcase-card" aria-live="polite">
+        <span id="cardBadge" class="showcase-badge">Etapa 1 de 5</span>
+        <h2 id="cardTitle" class="showcase-title">Gestión 100 % Offline-First en Campo</h2>
+        <p id="cardDesc" class="showcase-desc">
+          El agricultor registra compras, existencias por lote (PEPS), aplicaciones y avisos de vencimiento directamente en su teléfono sin depender de señal de Internet.
+        </p>
+        <div class="metric-grid">
+          <div class="metric-tile">
+            <div id="metric1Val" class="metric-val">74 socios</div>
+            <div id="metric1Lbl" class="metric-lbl">Población diagnosticada en San Julián</div>
+          </div>
+          <div class="metric-tile">
+            <div id="metric2Val" class="metric-val">40 / 40</div>
+            <div id="metric2Lbl" class="metric-lbl">Pruebas de sincronización idempotente</div>
+          </div>
+        </div>
+        <div id="cardTags" class="tag-row"></div>
+      </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div><strong>Postulante:</strong> Rodrigo Rendón Cárdenas &nbsp;·&nbsp; <strong>Tutor:</strong> Ing. Heber Tito Zúñiga Morales</div>
+      <div><strong>Repositorio:</strong> github.com/users/Roderich1/projects/3</div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const STAGES = [
+      {
+        id: 'offline',
+        short: '1. Offline-First',
+        minPct: 0,
+        targetPct: 22,
+        status: 'Inicializando núcleo offline-first y base local SQLite…',
+        badge: 'Módulo 1 · Operación en Campo',
+        title: 'Control de Agroquímicos 100 % sin Internet',
+        desc: 'Diseñado para la conectividad intermitente de San Julián: gestiona compras, existencias por lote (PEPS), avisos de vencimiento, aplicaciones por chaco y respaldo privado cifrado.',
+        m1Val: '74 socios',
+        m1Lbl: 'Diagnóstico real (38 encuestas + 2 entrevistas)',
+        m2Val: '40 / 40',
+        m2Lbl: 'Casos de sincronización idempotente verificados',
+        tags: ['Flutter', 'SQLite Local', 'Lotes PEPS', 'Respaldo Cifrado B2']
+      },
+      {
+        id: 'voice',
+        short: '2. Voz Local (IA)',
+        minPct: 22,
+        targetPct: 45,
+        status: 'Cargando reconocimiento de voz local (Whisper & Vosk)…',
+        badge: 'Módulo 2 · IA en el Dispositivo',
+        title: 'Ingreso Asistido por Voz sin Subir Audio',
+        desc: 'Whisper small y Vosk + Whisper base ejecutan el dictado directo en el celular sin conexión, proponiendo un borrador editable con confirmación humana obligatoria.',
+        m1Val: '85% / 80%',
+        m1Lbl: 'Transcripciones útiles (silencio / ruido de campo)',
+        m2Val: '0 / 16',
+        m2Lbl: 'Escrituras accidentales antes de confirmar',
+        tags: ['Whisper small', 'Vosk small-es', 'Human-in-the-loop', '80 dictados']
+      },
+      {
+        id: 'privacy',
+        short: '3. Privacidad CONV-4',
+        minPct: 45,
+        targetPct: 68,
+        status: 'Verificando frontera privado/colectivo y consentimiento CONV-4…',
+        badge: 'Módulo 3 · Planificación Colectiva',
+        title: 'Compras Conjuntas con Privacidad Garantizada',
+        desc: 'Los datos privados permanecen en el teléfono del productor. La Web institucional consolida únicamente contribuciones autorizadas con aislamiento estricto multi-sindicato.',
+        m1Val: 'CONV-4',
+        m1Lbl: 'Consentimiento explícito y revocable por convocatoria',
+        m2Val: '27 / 27',
+        m2Lbl: 'Reconciliación exacta móvil → servidor → agregado',
+        tags: ['React + TypeScript', 'NestJS', 'PostgreSQL 16', 'Multi-sindicato']
+      },
+      {
+        id: 'forecast',
+        short: '4. Predicción IA',
+        minPct: 68,
+        targetPct: 90,
+        status: 'Evaluando motores predictivos (Naïve, SES y Random Forest)…',
+        badge: 'Módulo 4 · Pronóstico de Demanda',
+        title: 'Contraste SES Operativo y Random Forest',
+        desc: 'Compara naïve, suavizamiento exponencial simple (SES operativo) y Random Forest Regressor (2 rezagos, módulo experimental aislado) con salvaguarda de «Historial insuficiente».',
+        m1Val: '37 cortes',
+        m1Lbl: 'Evaluación temporal sintética (MAE y WAPE)',
+        m2Val: '42 + 43',
+        m2Lbl: 'Pruebas automatizadas de Backend y Web aprobadas',
+        tags: ['SES (α auto)', 'Random Forest', 'OpenAPI', 'Anti-sobreajuste']
+      },
+      {
+        id: 'ready',
+        short: '5. Listo · SUS',
+        minPct: 90,
+        targetPct: 100,
+        status: 'Agrocuentas listo · Validado con usuarios del Sindicato Limoncitos',
+        badge: 'Sistema Verificado · Listo para Demo',
+        title: 'Validación Real con Agricultores y Directiva',
+        desc: 'Evaluado en campo con tres agricultores en la aplicación móvil y la Directiva en la Web institucional, listo para iniciar piloto controlado en la comunidad de Limoncito.',
+        m1Val: '74,17 / 100',
+        m1Lbl: 'Puntaje de usabilidad SUS en App Móvil',
+        m2Val: '82,5 / 100',
+        m2Lbl: 'Puntaje de usabilidad SUS en Web Institucional',
+        tags: ['11/12 tareas móvil', '4/4 tareas Web', 'Univalle 2026', 'Piloto listo']
+      }
+    ];
+
+    let progress = 0;
+    let activeStageIdx = 0;
+    let paused = false;
+    let loopMode = true;
+    let timerId = null;
+    let holdTicks = 0;
+
+    const elBarFill = document.getElementById('barFill');
+    const elProgressBar = document.getElementById('progressBar');
+    const elPct = document.getElementById('pctReadout');
+    const elStatus = document.getElementById('statusLabel');
+    const elSpinner = document.getElementById('statusSpinner');
+    const elPills = document.getElementById('stagePills');
+    const elBadge = document.getElementById('cardBadge');
+    const elTitle = document.getElementById('cardTitle');
+    const elDesc = document.getElementById('cardDesc');
+    const elM1Val = document.getElementById('metric1Val');
+    const elM1Lbl = document.getElementById('metric1Lbl');
+    const elM2Val = document.getElementById('metric2Val');
+    const elM2Lbl = document.getElementById('metric2Lbl');
+    const elTags = document.getElementById('cardTags');
+    const elToast = document.getElementById('toast');
+
+    const btnPause = document.getElementById('btnPause');
+    const btnRestart = document.getElementById('btnRestart');
+    const btnLoop = document.getElementById('btnLoop');
+    const btnFullscreen = document.getElementById('btnFullscreen');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      elToast.textContent = msg;
+      elToast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => elToast.classList.remove('show'), 2400);
+    }
+
+    function renderPills() {
+      elPills.innerHTML = '';
+      STAGES.forEach((st, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'stage-pill';
+        if (idx === activeStageIdx) b.classList.add('active');
+        else if (progress >= st.targetPct) b.classList.add('completed');
+        b.textContent = st.short;
+        b.addEventListener('click', () => {
+          progress = idx === STAGES.length - 1 ? 100 : st.minPct + 2;
+          holdTicks = 0;
+          updateUI();
+        });
+        elPills.appendChild(b);
+      });
+    }
+
+    function stageIndexForProgress(pct) {
+      for (let i = STAGES.length - 1; i >= 0; i--) {
+        if (pct >= STAGES[i].minPct) return i;
+      }
+      return 0;
+    }
+
+    function updateUI() {
+      const clamped = Math.max(0, Math.min(100, Math.round(progress)));
+      elBarFill.style.width = clamped + '%';
+      elProgressBar.setAttribute('aria-valuenow', String(clamped));
+      elPct.textContent = clamped + '%';
+
+      const idx = stageIndexForProgress(clamped);
+      const st = STAGES[idx];
+      if (idx !== activeStageIdx || elTags.children.length === 0) {
+        activeStageIdx = idx;
+        elStatus.textContent = st.status;
+        elBadge.textContent = st.badge;
+        elTitle.textContent = st.title;
+        elDesc.textContent = st.desc;
+        elM1Val.textContent = st.m1Val;
+        elM1Lbl.textContent = st.m1Lbl;
+        elM2Val.textContent = st.m2Val;
+        elM2Lbl.textContent = st.m2Lbl;
+        elTags.innerHTML = '';
+        st.tags.forEach(tag => {
+          const span = document.createElement('span');
+          span.className = 'tech-chip';
+          span.textContent = tag;
+          elTags.appendChild(span);
+        });
+      }
+
+      if (clamped >= 100) {
+        elSpinner.classList.add('done');
+      } else {
+        elSpinner.classList.remove('done');
+      }
+      renderPills();
+    }
+
+    function tick() {
+      if (paused) return;
+      if (progress < 100) {
+        progress = Math.min(100, progress + 0.65);
+        updateUI();
+      } else {
+        holdTicks += 1;
+        if (loopMode && holdTicks >= 42) {
+          progress = 0;
+          holdTicks = 0;
+          updateUI();
+        }
+      }
+    }
+
+    function startEngine() {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(tick, 90);
+    }
+
+    btnPause.addEventListener('click', () => {
+      paused = !paused;
+      btnPause.textContent = paused ? 'Reanudar' : 'Pausar';
+      btnPause.classList.toggle('active', paused);
+      showToast(paused ? 'Presentación en pausa' : 'Presentación reanudada');
+    });
+
+    btnRestart.addEventListener('click', () => {
+      progress = 0;
+      holdTicks = 0;
+      paused = false;
+      btnPause.textContent = 'Pausar';
+      btnPause.classList.remove('active');
+      updateUI();
+      showToast('Reiniciando secuencia de carga');
+    });
+
+    btnLoop.addEventListener('click', () => {
+      loopMode = !loopMode;
+      btnLoop.textContent = loopMode ? 'Modo kiosco: ON' : 'Modo kiosco: OFF';
+      btnLoop.classList.toggle('active', loopMode);
+      showToast(loopMode ? 'Bucle continuo activado para feria' : 'Se detendrá al llegar al 100%');
+    });
+
+    btnFullscreen.addEventListener('click', () => {
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {
+            showToast('Presiona F11 en tu navegador para pantalla completa');
+          });
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else {
+          showToast('Presiona F11 en tu navegador para pantalla completa');
+        }
+      } catch (e) {
+        showToast('Presiona F11 en tu navegador para pantalla completa');
+      }
+    });
+
+    updateUI();
+    startEngine();
+  </script>
+</body>
+</html>
